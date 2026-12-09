@@ -1,0 +1,7 @@
+nomad2mqtt
+nomad2mqtt-linux-*
+config.yaml
+*.test
+coverage.out
+dist/
+

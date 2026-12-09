@@ -1,0 +1,52 @@
+nomad:
+  addr: "http://nomad.internal"
+  token: ""                  # or env NOMAD_TOKEN
+  namespace: "*"
+  topics:
+    - Job
+    - Allocation
+    - Deployment
+    - Node
+  read_timeout: 60s
+
+consul:
+  enabled: true
+  addr: "http://127.0.0.1:8500"
+  token: ""                  # or env CONSUL_TOKEN
+  wait_time: 5m
+
+mqtt:
+  broker: "tcp://192.168.0.1:1883"
+  client_id: "nomad2mqtt"
+  username: ""               # or env MQTT_USERNAME
+  password: ""               # or env MQTT_PASSWORD
+  topic_prefix: "infra"
+  qos: 1
+  keepalive: 30s
+
+alerts:
+  alert_on_startup: false
+  alert_node_ineligible: false
+  debounce_default: 30s
+  debounce_warning: 60s
+  debounce_hard_failure: 0s  # node down, OOMKilled, failed deployment, failed batch
+  restart_threshold: 2       # alert if restarts >= N within window
+  cooldown: 15m
+  escalate_during_cooldown: true
+  emit_resolved: true
+  emit_raw_events: false
+  text_topic: "infra/alerts/text"   # empty disables text output
+  prune_after: 1h
+  ignore_jobs: []
+  ignore_nodes: []
+  ignore_services: []
+  ignore_checks:
+    - "serfHealth"
+
+server:
+  listen_addr: ":8080"       # exposes /healthz and /status
+
+logging:
+  level: "info"              # debug | info | warn | error
+  format: "text"             # text | json
+
